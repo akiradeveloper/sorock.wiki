@@ -10,7 +10,7 @@ Table of Contents:
   - [Storage abstraction](storage-abstraction): About RaftStorage
   - Two types of making snapshot: Copy and Fold
 - Client Interaction
-  - [Interactions Type](client-interaction)
+  - [Interaction Types](client-interaction)
   - Processing queries
   - Gateway: Track the cluster membership from outside
 - Cluster Management
