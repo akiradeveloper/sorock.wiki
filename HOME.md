@@ -14,7 +14,7 @@ Table of Contents:
   - Processing queries
   - Gateway: Track the cluster membership from outside
 - Cluster Management
-  - Single-server changes: No joint consensus
+  - [Single-server changes](membership-change): No joint consensus
   - Example
 - Tools
   - lol-admin
