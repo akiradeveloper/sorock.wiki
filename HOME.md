@@ -1,4 +1,4 @@
-# Welcome! lol is the best Raft library ever
+# Welcome! lol
 
 This is a set of documents to understand how lol is designed and how to make your own application with this library.
 
