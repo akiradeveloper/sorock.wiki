@@ -8,6 +8,7 @@ Table of Contents:
   - Overview: RaftApp, RaftCore and companion threads
   - Log and snapshot: How the design's evolved
   - Storage abstraction
+  - Two types of making snapshot: Copy and Fold
 - Client Interaction
   - Various type of interactions
   - Processing queries
