@@ -5,9 +5,9 @@ This is a set of documents to understand how lol is designed and how to make you
 Table of Contents:
 
 - Architecture
-  - Overview: RaftApp, RaftCore and companion threads
-  - Log and snapshot: How the design's evolved
-  - Storage abstraction
+  - [Overview](overview-architecture): RaftApp, RaftCore and companion threads
+  - [Log and snapshot](log-snapshot): How the design's evolved
+  - [Storage abstraction](storage-abstraction): About RaftStorage
   - Two types of making snapshot: Copy and Fold
 - Client Interaction
   - Various type of interactions
