@@ -1,4 +1,6 @@
-This is a set of documents to understand how lol is designed and how to make your own application with this framework.
+# Welcome! lol is the best Raft library ever
+
+This is a set of documents to understand how lol is designed and how to make your own application with this library.
 
 Table of Contents:
 
