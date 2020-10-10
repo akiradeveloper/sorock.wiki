@@ -8,13 +8,14 @@ Table of Contents:
   - [Overview](overview-architecture): RaftApp, RaftCore and companion threads
   - [Log and snapshot](log-snapshot): How the design's evolved
   - [Storage abstraction](storage-abstraction): About RaftStorage
-  - Two ways of making snapshot: Copy and Fold
+  - [Two ways of making snapshot](snapshot-types): Copy and Fold
 - Client Interaction
   - [Interaction Types](client-interaction)
   - [Optimized Query Processing](query-processing)
   - [Gateway](gateway): Track the cluster membership from outside
 - Cluster Management
   - [Single-server changes](membership-change): No joint consensus
+  - [Cluster initialization](init-cluster): InitCluster RPC
   - [Leader stepdown](timeout-now): TimeoutNow RPC
 - Tools
   - lol-admin
