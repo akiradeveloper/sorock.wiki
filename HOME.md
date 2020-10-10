@@ -12,7 +12,7 @@ Table of Contents:
 - Client Interaction
   - [Interaction Types](client-interaction)
   - [Optimized Query Processing](query-processing)
-  - Gateway: Track the cluster membership from outside
+  - [Gateway](gateway): Track the cluster membership from outside
 - Cluster Management
   - [Single-server changes](membership-change): No joint consensus
   - Example
