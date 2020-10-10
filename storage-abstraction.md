@@ -1,7 +1,7 @@
 # Storage Abstraction
 
-RaftStorage is the abstraction of backing storage. It is basically a log and a store for the recent vote but requires a function to delete heading log entries, which is called by GC thread.
+`RaftStorage` is the abstraction of backing storage. It is basically a log and a store for the recent vote but requires a function to delete heading log entries, which is called by GC thread.
 
-Initially, lol provides two implementations: one is in-memory type using BTreeMap and the another is persistent type using RocksDB. In most cases, you don't need to implement your own but choose from these two.
+By default, lol provides two implementations: one is in-memory type using BTreeMap and the another is persistent type using RocksDB. In most cases, you don't need to implement your own but choose from these two.
 
-Some other Raft libries like async-raft defines one abstraction that kind of mixes RaftApp and RaftStorage but I went the different because these two are cleanly separated in my architecture and it is more user-friendly as all user needs to implement is RaftApp: no need to re-implemented the RocksDB backed storage.
+Some other Raft libraries like async-raft defines one thick abstraction that kind of mixes RaftApp and RaftStorage but I went the different way because these two can be cleanly separated in my architecture and it is more user-friendly as all user needs to implement is `RaftApp`: no need to re-implemented the RocksDB backed storage which is not a piece of cake actually.
