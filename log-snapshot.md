@@ -40,6 +40,11 @@ My idea is **completely the opposite**: GetSnapshot RPC is initiated by follower
 
 ![](images/log-v2.png)
 
+```rust
+pub trait RaftApp {
+    type Snapshot: snapshot::ToSnapshotStream + snapshot::FromSnapshotStream;
+```
+
 In design v2, application snapshot is expelled from the snapshot entry and then put in snapshot inventory. The snapshot entry still exists and replicated to slow followers in the same way as in v1. The difference is: when follower received snapshot entry, it calls GetSnapshot RPC to the sender (in this case it must be a leader) to request the application snapshot in stream. When the GetSnapshot RPC is completed and the snapshot is stored in the snapshot inventory of its own, the follower node commits the snapshot entry just like the way filesystem firstly store the file data and later metadata to complete the operation.
 
 The great point of this algorithm is that leader node doesn't have to find slow nodes but slow node is noticed in the way of log replication. This makes the implemetation pretty simple and thus bug-free.
