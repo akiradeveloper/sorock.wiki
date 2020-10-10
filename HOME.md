@@ -8,7 +8,7 @@ Table of Contents:
   - [Overview](overview-architecture): RaftApp, RaftCore and companion threads
   - [Log and snapshot](log-snapshot): How the design's evolved
   - [Storage abstraction](storage-abstraction): About RaftStorage
-  - [Two ways of making snapshot](snapshot-types): Copy and Fold
+  - [Two ways of making snapshot](snapshot-types): Copy snapshot and Fold snapshot
 - Client Interaction
   - [Interaction Types](interaction-types)
   - [Optimized Query Processing](query-processing)
