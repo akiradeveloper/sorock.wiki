@@ -15,7 +15,7 @@ Table of Contents:
   - [Gateway](gateway): Track the cluster membership from outside
 - Cluster Management
   - [Single-server changes](membership-change): No joint consensus
-  - Example
+  - [Leader stepdown](timeout-now): TimeoutNow RPC
 - Tools
   - lol-admin
   - lol-monitor
