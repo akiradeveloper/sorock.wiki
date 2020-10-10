@@ -8,7 +8,7 @@ If leader is removed from the cluster, every client requests
 fails before a new leader is chosen.
 
 To avoid this, lol implements `TimeoutNow` RPC which asks some node to
-forcibly start election (by becoming candidate in new term) regardless of election timeout.
+immediately start election (by becoming candidate in new term) regardless of election timeout.
 
 In lol, when leader is removed from the cluster, this `TimeoutNow` RPC is sent to 
 one of the living nodes so a new leader is immediately chosen.

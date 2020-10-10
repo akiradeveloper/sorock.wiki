@@ -17,6 +17,8 @@ because it would certainly introduce extra complexity to the software.
 
 That way, the design v1 is drawn on the board.
 
+![](images/log-v1.png)
+
 In this design, everything is log entry. Everything includes not only the 
 user command but snapshot and special entries to change the membership.
 Log entry has term and index to previous entry so to ensure the log consistency,
@@ -35,6 +37,8 @@ The problem roots in the fact that we try to deal with completely different thin
 In Raft paper, InstallSnapshot RPC is PUSH operation because it is initiated in leader node and the snapshot chunks are sent in streaming to followers.
 
 My idea is **completely the opposite**: GetSnapshot RPC is initiated by follower and leader returns the snapshot in streaming after finding it in the snapshot inventory. This is a PULL operation.
+
+![](images/log-v2.png)
 
 In design v2, application snapshot is expelled from the snapshot entry and then put in snapshot inventory. The snapshot entry still exists and replicated to slow followers in the same way as in v1. The difference is: when follower received snapshot entry, it calls GetSnapshot RPC to the sender (in this case it must be a leader) to request the application snapshot in stream. When the GetSnapshot RPC is completed and the snapshot is stored in the snapshot inventory of its own, the follower node commits the snapshot entry just like the way filesystem firstly store the file data and later metadata to complete the operation.
 

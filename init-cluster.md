@@ -7,3 +7,5 @@ When you start a single Raft server, you may think the node automatically form a
 You now learned that starting a server does not automatically form a cluster nor give it a leadership. However, this leads to an other problem: How to add servers? Since there is no leader `AddServer` command will never be accepted.
 
 To form the initial cluster, you must call special `InitCluster` RPC to a server. This results in forming the initial cluster and make the server leader after the initial election. Once `InitCluster` is completed, `AddServer` or `RemoveServer` will be accepted by the cluster and you can extend the cluster membership.
+
+![](images/init-cluster.png)

@@ -2,6 +2,8 @@
 
 This chapter describes the overview of the architecture.
 
+![](images/overview.png)
+
 `RaftCore` is the heart of the Raft system. It includes internal states and functions that typically happens side effects.
 
 Around the `RaftCore`, there are many companion threads that loops and calls functions to `RaftCore` when some conditions are met. Some threads don't simply loop but wait for some conditions to immediately wake up when it is met. It may be a bit surprise that even gRPC server is a thread that interacts with the `RaftCore`. How much threads are there? As of 0.4, there are more than 10 threads around the core. This architecure is much like operating system that daemon threads are stationed around the kernel.
