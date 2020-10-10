@@ -16,10 +16,10 @@ The command is sent to leader, appended to log, replicated to majority, applied 
 
 The command is sent to leader, appended to log, replicated to majority and then ack.
 
-## RequestLeader
+## RequestProcess
 
 The command is sent to leader, processed and then ack.
 
-## RequestLocally
+## RequestProcessLocally
 
 The command is sent to the designated server, processed and then ack.

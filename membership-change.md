@@ -8,10 +8,10 @@ So what is single-server changes? As its name, this algorithm add or remove only
 
 These operations are represented as special command and replicated in the cluster as well as normal commands.
 
-In lol, these special command acks when it is committed so the majority knows the latest membership and the next leader will be chosen from these servers.
+In lol, these special command acks when it is committed so the majority knows the latest membership.
 
-Plus, single-server changes always overlap at least one node between before and after. (following figure from Raft paper describes when adding one node.)
+Plus, single-server changes always overlap at least one node between before and after. The following figure from Raft paper describes a case of adding one node.
 
 ![](images/single-server-changes.png)
 
-So the next leader always know the lastest membership and never go back.
+So the next leader always know the lastest membership and the consensus never be lost.
