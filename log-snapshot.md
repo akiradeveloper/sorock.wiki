@@ -8,34 +8,34 @@ tracing the evolution of the design would be the quickest way.
 lol has started as a company project and it's aim is to 
 replicate data in the same order in the cluster then we considered Raft would fit.
 That was my journey began.
-The name "lol" comes from our project. (one of the two l means log)
+The name "lol" comes from our project. (one of the two l means log but the another is secret)
 It is not a joke.
 
-Since our aim is to replicate the log, the log centric design is natural.
+Since our aim is to replicate the log, the log centric design is natural to start with.
 Also, I don't like to implement InstallSnapshot RPC as described in Raft paper
-because it woule certainly introduce extra complexity to the software.
+because it would certainly introduce extra complexity to the software.
 
-That way, the design v1 is drawn.
+That way, the design v1 is drawn on the board.
 
 In this design, everything is log entry. Everything includes not only the 
 user command but snapshot and special entries to change the membership.
 Log entry has term and index to previous entry so to ensure the log consistency,
-and the payload in bytes for versatility.
+and the payload in sequence of byte for versatility.
 Since everything is log entry, everything in done under log replication mechanism.
 This is so simple and actually the author of Raft book mentions this design choice 
-in his paper finally concluded "however this is not practical".
+in his paper but finally concluded "however this is not practical".
 
 Why is it not practical? The main reason is the snapshot's size is limited by the
 system memory. We could avoid this by some implementation hacks like streaming the snapshot part but this would destroy the interfaces and, not beatiful at all.
 
 ## v2: Snapshot Inventory
 
-The problem roots in the fact that we try to deal with completely different things, snapshot and normal entries, in the same way. That made me come up with the idea of snapshot inventory.
+The problem roots in the fact that we try to deal with completely different things, snapshot and normal entries, in the same way. That made me come up with the idea of **snapshot inventory**.
 
-In Raft paper, InstallSnapshot RPC is push operation because it is initiated in leader node and the snapshot chunks are sent in streaming to followers.
+In Raft paper, InstallSnapshot RPC is PUSH operation because it is initiated in leader node and the snapshot chunks are sent in streaming to followers.
 
-My idea is **completely the opposite**: FetchSnapshot RPC is initiated by follower and leader returns the snapshot in streaming after finding it in the snapshot inventory. This is pull.
+My idea is **completely the opposite**: GetSnapshot RPC is initiated by follower and leader returns the snapshot in streaming after finding it in the snapshot inventory. This is a PULL operation.
 
-In design v2, application snapshot is expelled from the snapshot entry and put in snapshot inventory. The snapshot entry still exists and replicated to slow followers in the same way as v1. The difference is: when follower received snapshot entry, it calls FetchSnapshot RPC to the sender to request the application snapshot in stream. When the FetchSnapshot RPC is completed and the snapshot is stored in the snapshot inventory of its own, the follower node commits the snapshot entry just like the way filesystem firstly store the file data and later metadata to complete the operation.
+In design v2, application snapshot is expelled from the snapshot entry and then put in snapshot inventory. The snapshot entry still exists and replicated to slow followers in the same way as in v1. The difference is: when follower received snapshot entry, it calls GetSnapshot RPC to the sender (in this case it must be a leader) to request the application snapshot in stream. When the GetSnapshot RPC is completed and the snapshot is stored in the snapshot inventory of its own, the follower node commits the snapshot entry just like the way filesystem firstly store the file data and later metadata to complete the operation.
 
 The great point of this algorithm is that leader node doesn't have to find slow nodes but slow node is noticed in the way of log replication. This makes the implemetation pretty simple and thus bug-free.
