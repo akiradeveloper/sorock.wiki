@@ -10,9 +10,9 @@ Table of Contents:
   - [Storage abstraction](storage-abstraction): About RaftStorage
   - [Two ways of making snapshot](snapshot-types): Copy and Fold
 - Client Interaction
-  - [Interaction Types](client-interaction)
+  - [Interaction Types](interaction-types)
   - [Optimized Query Processing](query-processing)
-  - [Gateway](gateway): Track the cluster membership from outside
+  - [Gateway](gateway): Track the cluster membership from outside the cluster
 - Cluster Management
   - [Single-server changes](membership-change): No joint consensus
   - [Cluster initialization](init-cluster): InitCluster RPC
