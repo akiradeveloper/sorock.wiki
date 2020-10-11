@@ -4,7 +4,7 @@ There are two ways to change the cluster membership in Raft: one is by joint con
 
 In the initial Raft paper in journal, joint consensus algorithm was used to change the membership but later the author found the fault in joint consensus algorithm, and the lastest dissertation uses single-server changes. lol use this.
 
-So what is single-server changes? According to its name, this algorithm add or remove only one server at a time.
+So what is single-server changes? In accordance with the name, this algorithm add or remove only one server at a time.
 
 These operations are represented as special command (`AddServer` and `RemoveServer`) and replicated in the cluster as well as normal commands.
 

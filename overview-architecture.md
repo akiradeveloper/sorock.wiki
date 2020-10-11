@@ -9,7 +9,7 @@ This chapter describes the overview of the architecture.
 Around the `RaftCore`, there are many companion threads that loops and calls functions to `RaftCore` when some conditions are met. Some threads don't simply loop but wait for some conditions to immediately wake up when it is met. It may be a bit surprise that even gRPC server is a thread that interacts with the `RaftCore`. How much threads are there? As of 0.4, there are more than 10 threads around the core. This architecure is much like operating system that daemon threads are stationed around the kernel.
 
 The last element of the system is `RaftApp`. 
-As its name implies, it is a user application runs on the `RaftCore`. The responsibility of the `RaftApp` is said to be only two things:
+As its name suggests, it is a user application runs on the `RaftCore`. The responsibility of the `RaftApp` is said to be only two things:
 
 1. Apply the messages to the state machine
 2. Make a new snapshot
