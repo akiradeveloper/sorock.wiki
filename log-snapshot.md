@@ -21,22 +21,21 @@ That way, the design v1 is drawn on the board.
 
 In this design, everything is log entry. Everything includes not only the 
 user command but snapshot and special entries to change the membership.
-Log entry has term and index to previous entry so to ensure the log consistency,
+Log entry has a pair of term and index to previous entry so to ensure the log consistency,
 and the payload in sequence of byte for versatility.
-Since everything is log entry, everything in done under log replication mechanism.
-This is so simple and actually the author of Raft book mentions this design choice 
-in his paper but finally concluded "however this is not practical".
+Since everything is log entry, everything in done under Raft's log replication mechanism.
+This is so simple and easy to implement. But in terms of versatility, this design choice is not the optimimal.
 
-Why is it not practical? The main reason is the snapshot's size is limited by the
-system memory. We could avoid this by some implementation hacks like streaming the snapshot part but this would destroy the interfaces and, not beatiful at all.
+Why is it not optimal? The main reason is the snapshot's size is limited by the
+system memory since we must read or write the entry after putting it in buffer. (Consider Put method in RocksDB) We could avoid this by some implementation hacks like streaming the snapshot part only but this would destroy the interfaces and, not beatiful at all. Then we have to find a new design.
 
 ## v2: Snapshot Inventory
 
-The problem roots in the fact that we try to deal with completely different things, snapshot and normal entries, in the same way. That made me come up with the idea of **snapshot inventory**.
+The problem must root in the fact that we try to deal with completely different things, snapshot and normal entries, in the same way. That made me come up with the idea of *snapshot inventory*.
 
 In Raft paper, InstallSnapshot RPC is PUSH operation because it is initiated in leader node and the snapshot chunks are sent in streaming to followers.
 
-My idea is **completely the opposite**: GetSnapshot RPC is initiated by follower and leader returns the snapshot in streaming after finding it in the snapshot inventory. This is a PULL operation.
+My idea is *completely the opposite*: `GetSnapshot` RPC is initiated by follower and leader returns the snapshot in streaming after finding it in the snapshot inventory. This is a PULL operation.
 
 ![](images/log-v2.png)
 
@@ -45,6 +44,6 @@ pub trait RaftApp {
     type Snapshot: snapshot::ToSnapshotStream + snapshot::FromSnapshotStream;
 ```
 
-In design v2, application snapshot is expelled from the snapshot entry and then put in snapshot inventory. The snapshot entry still exists and replicated to slow followers in the same way as in v1. The difference is: when follower received snapshot entry, it calls GetSnapshot RPC to the sender (in this case it must be a leader) to request the application snapshot in stream. When the GetSnapshot RPC is completed and the snapshot is stored in the snapshot inventory of its own, the follower node commits the snapshot entry just like the way filesystem firstly store the file data and later metadata to complete the operation.
+In design v2, application snapshot is expelled from the snapshot entry and then put in snapshot inventory. The snapshot entry still exists and replicated to slow followers in the same way as in v1. The difference is: when follower received snapshot entry, it calls `GetSnapshot` RPC to the sender (in this case it must be a leader) to request the application snapshot in stream. When the `GetSnapshot` RPC is completed and the snapshot is stored in the snapshot inventory of its own, the follower node commits the snapshot entry just like the way filesystem firstly store the file data and lastly metadata to complete the operation.
 
 The great point of this algorithm is that leader node doesn't have to find slow nodes but slow node is noticed in the way of log replication. This makes the implemetation pretty simple and thus bug-free.
