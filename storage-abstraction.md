@@ -1,6 +1,7 @@
 # Storage Abstraction
 
-`RaftStorage` is the abstraction of backing storage. It is basically a log and a store for the recent vote but requires a function to delete heading log entries, which is called by GC thread.
+`RaftStorage` is the abstraction of backing storage.
+Conceptually, it includes the recent vote, log and snapshot tags. Every snapshot entry has a corresponding snapshot tag that is bound to actual snapshot resource. (e.g. tag is a path and the resource is a file on disk)
 
 By default, lol provides two implementations: one is in-memory type using BTreeMap and the another is persistent type using RocksDB. In most cases, you don't need to implement your own but choose from these two.
 
