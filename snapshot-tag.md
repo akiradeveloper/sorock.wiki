@@ -4,7 +4,7 @@ In the previous section, you have learned that the snapshot is placed in somewhe
 
 The snapshot entity that is made from the stream and sent in stream is called *snapshot resource*.
 
-lol does't care what it actually is and where it is actually placed but let's call it *snasphot inventory*.
+lol does't care what it actually is and where it is actually placed but let's call it *snapshot inventory*.
 
 Another player is called *snapshot tag*.
 Snapshot tag is like metadata that identifies a snapshot resource.
