@@ -9,6 +9,8 @@ lol does't care what it actually is and where it is actually placed but let's ca
 Another player is called *snapshot tag*.
 Snapshot tag is like metadata that identifies a snapshot resource.
 
+![](images/snapshot-tag.png)
+
 In `RaftApp`'s `apply_message`, you can return a new snapshot tag from the function after creating the corresponding snapshot resource and saving it.
 
 The snapshot tag is then saved in `RaftStorage` so it can be used later and its snapshot resource can be purged when it is older than the latest snapshot.
