@@ -6,9 +6,9 @@ Table of Contents:
 
 - **Architecture**
   - [Overview](overview-architecture): RaftApp, RaftCore and companion threads
-  - [Log and snapshot](log-snapshot): How the design's evolved
+  - [Log and Snapshot](log-snapshot): How the design's evolved
   - [How snapshots are managed](snapshot-tag): Snapshot tag and resource
-  - [Storage abstraction](storage-abstraction): About RaftStorage
+  - [Storage Abstraction](storage-abstraction): About RaftStorage
   - [Two ways of making snapshot](snapshot-types): Copy snapshot and Fold snapshot
 - **Client Interaction**
   - [Interaction Types](interaction-types)
@@ -16,8 +16,8 @@ Table of Contents:
   - [Gateway](gateway): Track the cluster membership from outside the cluster
 - **Cluster Management**
   - [Single-server changes](membership-change): No joint consensus
-  - [Cluster initialization](init-cluster): InitCluster RPC
-  - [Leader stepdown](timeout-now): TimeoutNow RPC
+  - [Cluster Initialization](init-cluster): InitCluster RPC
+  - [Leader Stepdown](timeout-now): TimeoutNow RPC
 - **Tools**
   - [lol-admin](https://github.com/akiradeveloper/lol/tree/master/lol-admin): Command line tool for admin
   - [lol-monitor](https://github.com/akiradeveloper/lol/tree/master/lol-monitor): TUI application to monitor the cluster
