@@ -15,7 +15,7 @@ Since our aim is to replicate the log, the log centric design is natural to star
 Also, I don't like to implement InstallSnapshot RPC as described in Raft paper
 because it would certainly introduce extra complexity to the software.
 
-That way, the design v1 is drawn on the board.
+That way, the design v1 is drawn.
 
 ![](images/log-v1.png)
 

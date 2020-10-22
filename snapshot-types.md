@@ -2,7 +2,7 @@
 
 The most difficult part of Raft implementation is how to deal with the snapshot. If you are a Raft implementator you must agree.
 
-From the word "snapshot" you may think it is a copy (or light-weight snapshot) of the state machine which is returned from `RaftApp`. Yes, lol calls this type of snapshotting *Copy snapshot*. When `RaftApp` returns a Copy snapshot from `apply_message` this snapshot is granted as a snapshot up to the current `apply_index`.
+From the word "snapshot" you may imagine it is a copy (or light-weight snapshot) of the state machine which is returned from `RaftApp`. Yes, lol calls this type of snapshotting *Copy snapshot*. When `RaftApp` returns a Copy snapshot from `apply_message` this snapshot is granted as a snapshot up to the current `apply_index`.
 
 From different aspect, snapshot can be seen as recomputing the log entries up to some point in time. lol call this type of snapshot *Fold snapshot*.
 
