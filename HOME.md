@@ -16,7 +16,7 @@ Table of Contents:
   - [Gateway](gateway): Track the cluster membership from outside the cluster
 - **Cluster Management**
   - [Single-server changes](membership-change): No joint consensus
-  - [Cluster Initialization](init-cluster): InitCluster RPC
+  - [Cluster Management APIs](cluster-management): How to manage a cluster by AddServer and RemoveServer APIs
   - [Leader Stepdown](timeout-now): TimeoutNow RPC
 - **Tools**
   - [lol-admin](https://github.com/akiradeveloper/lol/tree/master/lol-admin): Command line tool for admin

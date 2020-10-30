@@ -1,4 +1,4 @@
-# Initialize the cluster
+# Cluster Management APIs
 
 As explained, in lol adding and removing a server to and from the cluster is just an extension of normal log replication. This means the cluster must have a leader to accept spacial requests: `AddServer` and `RemoveServer` which leads to append a special command called `ClusterConfiguration`.
 
@@ -6,6 +6,6 @@ When you start a single Raft server, you may think the node automatically form a
 
 You now learned that starting a server does not automatically form a cluster nor give it a leadership. However, this leads to an other problem: How to add servers? Since there is no leader to accept `AddServer` request.
 
-To form the initial cluster, you must call special `InitCluster` RPC to a server. This results in forming the initial cluster and make the server leader after the initial election. Once `InitCluster` is completed, `AddServer` or `RemoveServer` will be accepted by the cluster and you can change the cluster membership.
+When a server received `AddServer` request and it doesn't belong to any cluster, it forms a cluster with only itself, regardless of the leadership.
 
-![](images/init-cluster.png)
+![](images/cluster-management.png)
