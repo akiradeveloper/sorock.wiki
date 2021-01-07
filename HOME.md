@@ -17,9 +17,9 @@ Table of Contents:
 - **Cluster Management**
   - [Single-server changes](membership-change): No joint consensus
   - [Cluster Management APIs](cluster-management): How to manage a cluster by AddServer and RemoveServer APIs
-  - [Leader Stepdown](timeout-now): TimeoutNow RPC
+  - [Leader Transfer](timeout-now): TimeoutNow RPC
 - **Tools**
   - [lol-admin](https://github.com/akiradeveloper/lol/tree/master/lol-admin): Command line tool for admin
   - [lol-monitor](https://github.com/akiradeveloper/lol/tree/master/lol-monitor): TUI application to monitor the cluster
 - **Reference**
-  - [Raft paper](https://github.com/ongardie/dissertation): Diego Ongaro's Dissertation in Stanford Univ.
+  - [Raft Dissertation](https://github.com/ongardie/dissertation): Diego Ongaro's Dissertation in Stanford Univ.

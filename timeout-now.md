@@ -1,11 +1,10 @@
-# Optimization on leader stepdown
+# Leadership Transfer
 
 In Raft, leader is chosen by election.
-Election happens when follower noticed heartbeat from leader is
-stopped for a while like 300ms. This is called election timeout.
+Election happens when follower considers leader is dead.
 
 If leader is removed from the cluster, every client requests
-fails before a new leader is chosen.
+fails before a new leader is elected.
 
 To avoid this, lol implements `TimeoutNow` RPC which asks some node to
 immediately start election (by becoming candidate in new term) regardless of election timeout.

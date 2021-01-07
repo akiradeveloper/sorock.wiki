@@ -12,7 +12,7 @@ The name "lol" comes from our project. (one of the two l means log but the anoth
 It is not a joke.
 
 Since our aim is to replicate the log, the log centric design is natural to start with.
-Also, I don't like to implement InstallSnapshot RPC as described in Raft paper
+Also, I don't like to implement InstallSnapshot RPC as described in Raft dissertation
 because it would certainly introduce extra complexity to the software.
 
 That way, the design v1 is drawn.
@@ -33,7 +33,7 @@ system memory since we must read or write the entry after putting it in buffer. 
 
 The problem must root in the fact that we try to deal with completely different things, snapshot and normal entries, in the same way. That made me come up with the idea of *snapshot inventory*.
 
-In Raft paper, InstallSnapshot RPC is PUSH operation because it is initiated in leader node and the snapshot chunks are sent in streaming to followers.
+In Raft dissertation, InstallSnapshot RPC is PUSH operation because it is initiated in leader node and the snapshot chunks are sent in streaming to followers.
 
 My idea is *completely the opposite*: `GetSnapshot` RPC is initiated by follower and leader returns the snapshot in streaming after finding it in the snapshot inventory. This is a PULL operation.
 

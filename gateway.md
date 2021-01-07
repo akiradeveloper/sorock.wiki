@@ -2,7 +2,7 @@
 
 In Raft, client request is sent to the leader and processed by the leader. So how did the client know who is the leader?
 
-In Raft paper, some algorithm are described. One of which is sending back knowing leader as a hint when client sent the request to some non-leader. Forwarding the request to leader is also explained.
+In Raft dissertation, some algorithm are described. One of which is sending back knowing leader as a hint when client sent the request to some non-leader. Forwarding the request to leader is also explained.
 
 But how do you access the follower? More precisely, how do you know at least one node in the current membership?
 
