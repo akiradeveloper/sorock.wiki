@@ -17,6 +17,7 @@ Table of Contents:
 - **Cluster Management**
   - [Single-server changes](membership-change): No joint consensus
   - [Cluster Management APIs](cluster-management): How to manage a cluster by AddServer and RemoveServer APIs
+  - [Leader Liveness](leader-liveness): How to detect leader failure
   - [Leader Transfer](timeout-now): TimeoutNow RPC
 - **Tools**
   - [lol-admin](https://github.com/akiradeveloper/lol/tree/master/lol-admin): Command line tool for admin
